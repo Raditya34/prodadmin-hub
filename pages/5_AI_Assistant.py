@@ -22,7 +22,12 @@ st.title("🤖 AI Production Data Assistant")
 st.markdown("Asisten cerdas untuk menganalisis data produksi di database maupun membedah isi dokumen/laporan.")
 
 # Ambil API Key dari .env / Streamlit Secrets, atau input manual di sidebar
-api_key = os.getenv("GEMINI_API_KEY") or st.secrets.get("GEMINI_API_KEY", "")
+api_key = os.getenv("GEMINI_API_KEY", "")
+if not api_key:
+    try:
+        api_key = st.secrets.get("GEMINI_API_KEY", "")
+    except Exception:
+        api_key = ""
 
 with st.sidebar:
     st.divider()

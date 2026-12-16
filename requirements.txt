@@ -1,0 +1,10 @@
+﻿streamlit
+pandas
+openpyxl
+pymupdf
+pytesseract
+pillow
+plotly
+sqlalchemy
+psycopg2-binary
+python-dotenv
